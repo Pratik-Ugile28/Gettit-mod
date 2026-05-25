@@ -1,0 +1,45 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+
+  "name": "gettit-mod",
+
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+
+  "menu": {
+    "items": [
+      {
+        "label": "Analyze Thread",
+        "description": "Analyze this Reddit discussion using AI-powered moderation insights.",
+        "location": "post",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/analyze-thread"
+      }
+    ]
+  },
+
+  "forms": {
+    "mopComment": "/internal/form/mop-comment-submit",
+    "mopPost": "/internal/form/mop-post-submit",
+    "analysisResult": "/internal/form/analysis-result"
+  },
+
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install"
+  },
+
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch"
+  },
+
+  "permissions": {
+    "reddit": true
+  },
+
+  "dev": {
+    "subreddit": "gettit_mod_dev"
+  }
+}
